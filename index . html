@@ -1,1 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rwanda Service Finder</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0877c9;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #0877c9;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0877c9, #00a1de);
+            color: white;
+            padding: 80px 7%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 35px;
+        }
+
+        .search-box {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input,
+        .search-box select {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            background: #f5b800;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #e5a900;
+        }
+
+        .section {
+            padding: 60px 7%;
+        }
+
+        .section h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 30px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .service {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .service:hover {
+            transform: translateY(-4px);
+        }
+
+        .service .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .providers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .card-image {
+            height: 170px;
+            background: #e8eef3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            margin: 7px 0;
+            color: #555;
+        }
+
+        .profile-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: #0877c9;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .profile-btn:hover {
+            background: #075e9e;
+        }
+
+        .about {
+            background: white;
+        }
+
+        .about p {
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        footer {
+            background: #17212b;
+            color: white;
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 8px;
+        }
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <div class="logo">
+            RWANDA SERVICE FINDER
+        </div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#services">Services</a>
+            <a href="#providers">Providers</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <h1>
+            Find Trusted Services in Rwanda
+        </h1>
+
+        <p>
+            Find local workers and service providers near you.
+        </p>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="What service are you looking for?"
+            >
+
+            <select id="location">
+
+                <option value="">
+                    Choose location
+                </option>
+
+                <option>
+                    Kigali City
+                </option>
+
+                <option>
+                    Northern Province
+                </option>
+
+                <option>
+                    Southern Province
+                </option>
+
+                <option>
+                    Eastern Province
+                </option>
+
+                <option>
+                    Western Province
+                </option>
+
+            </select>
+
+            <button onclick="searchServices()">
+                SEARCH
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+
+        <h2>
+            Popular Services
+        </h2>
+
+        <div class="services">
+
+            <div class="service">
+                <div class="icon">⚡</div>
+                <h3>Electricians</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">🚰</div>
+                <h3>Plumbers</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">🪚</div>
+                <h3>Carpenters</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">🧱</div>
+                <h3>Masons</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">👗</div>
+                <h3>Tailors</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">🔧</div>
+                <h3>Mechanics</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">📚</div>
+                <h3>Tutors</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">🧹</div>
+                <h3>Cleaners</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">📱</div>
+                <h3>IT Repair</h3>
+            </div>
+
+            <div class="service">
+                <div class="icon">📸</div>
+                <h3>Photographers</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROVIDERS -->
+    <section class="section" id="providers">
+
+        <h2>
+            Featured Service Providers
+        </h2>
+
+        <div class="providers">
+
+
+            <!-- PROVIDER 1 -->
+            <div class="card">
+
+                <div class="card-image">
+                    ⚡
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        Jean Electrician
+                    </h3>
+
+                    <p>
+                        ⚡ Electrical Services
+                    </p>
+
+                    <p>
+                        📍 Kigali, Gasabo
+                    </p>
+
+                    <p>
+                        📞 0780000000
+                    </p>
+
+                    <p>
+                        ✉️ jean@example.com
+                    </p>
+
+                    <a href="#" class="profile-btn">
+                        View Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROVIDER 2 -->
+            <div class="card">
+
+                <div class="card-image">
+                    🚰
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        Eric Plumbing Services
+                    </h3>
+
+                    <p>
+                        🚰 Plumbing Services
+                    </p>
+
+                    <p>
+                        📍 Kigali, Kicukiro
+                    </p>
+
+                    <p>
+                        📞 0780000001
+                    </p>
+
+                    <p>
+                        ✉️ eric@example.com
+                    </p>
+
+                    <a href="#" class="profile-btn">
+                        View Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROVIDER 3 -->
+            <div class="card">
+
+                <div class="card-image">
+                    🪚
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        David Carpentry
+                    </h3>
+
+                    <p>
+                        🪚 Carpentry Services
+                    </p>
+
+                    <p>
+                        📍 Musanze
+                    </p>
+
+                    <p>
+                        📞 0780000002
+                    </p>
+
+                    <p>
+                        ✉️ david@example.com
+                    </p>
+
+                    <a href="#" class="profile-btn">
+                        View Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+
+        <h2>
+            About Rwanda Service Finder
+        </h2>
+
+        <p>
+
+            Rwanda Service Finder is a nationwide directory
+            designed to help people find local workers and
+            service providers across Rwanda.
+
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>
+            RWANDA SERVICE FINDER
+        </h3>
+
+        <p>
+            Connecting people with trusted local services.
+        </p>
+
+        <p>
+            © 2026 Rwanda Service Finder
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function searchServices() {
+
+            const service =
+                document.getElementById("searchInput").value;
+
+            const location =
+                document.getElementById("location").value;
+
+            if (service === "" && location === "") {
+
+                alert(
+                    "Please enter a service or choose a location."
+                );
+
+                return;
+            }
+
+            alert(
+                "Searching for " +
+                (service || "services") +
+                " in " +
+                (location || "Rwanda")
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
 
